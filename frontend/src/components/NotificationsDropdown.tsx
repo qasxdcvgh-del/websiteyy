@@ -7,7 +7,7 @@ import { useAuthStore } from '@/store/authStore';
 
 export default function NotificationsDropdown() {
   const { user } = useAuthStore();
-  const { notifications, unreadCount, setNotifications, markAllAsRead, setUnreadCount } = useNotificationStore();
+  const { notifications, unreadCount, setNotifications, markAllAsRead } = useNotificationStore();
   const [isOpen, setIsOpen] = useState(false);
 
   useEffect(() => {
@@ -15,10 +15,8 @@ export default function NotificationsDropdown() {
     api.get('/notifications').then(res => {
       if(res.data && res.data.success) {
         setNotifications(res.data.notifications);
-        setUnreadCount(res.data.notifications.filter((n:any)=>!n.isRead).length);
       } else if (res.data && Array.isArray(res.data)) {
         setNotifications(res.data);
-        setUnreadCount(res.data.filter((n:any)=>!n.isRead).length);
       }
     });
   }, [user]);
